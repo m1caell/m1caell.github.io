@@ -1,0 +1,20 @@
+{
+  "header": "# Changelog\n\nTodas as alterações relevantes deste projeto serão documentadas neste arquivo.\n\nO formato segue [Conventional Commits](https://www.conventionalcommits.org/pt-br/) e este projeto adota [Versionamento Semântico](https://semver.org/lang/pt-BR/).\n\n",
+  "types": [
+    { "type": "feat", "section": "Novidades" },
+    { "type": "fix", "section": "Correções" },
+    { "type": "perf", "section": "Performance" },
+    { "type": "refactor", "section": "Refatorações" },
+    { "type": "style", "section": "Estilos", "hidden": true },
+    { "type": "docs", "section": "Documentação" },
+    { "type": "build", "section": "Build e Dependências" },
+    { "type": "ci", "section": "CI/CD" },
+    { "type": "test", "section": "Testes", "hidden": true },
+    { "type": "chore", "section": "Manutenção", "hidden": true },
+    { "type": "revert", "section": "Reversões" }
+  ],
+  "commitUrlFormat": "{{host}}/{{owner}}/{{repository}}/commit/{{hash}}",
+  "compareUrlFormat": "{{host}}/{{owner}}/{{repository}}/compare/{{previousTag}}...{{currentTag}}",
+  "issueUrlFormat": "{{host}}/{{owner}}/{{repository}}/issues/{{id}}",
+  "releaseCommitMessageFormat": "chore(release): {{currentTag}}"
+}
