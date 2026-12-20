@@ -1,0 +1,11 @@
+# Artifacts
+dist
+coverage
+pnpm-lock.yaml
+
+# Archived legacy site
+old-website
+
+# Markdown
+*.md
+**/*.md
