@@ -1,0 +1,11 @@
+{
+  "name": "portfolio-agents",
+  "displayName": "Portfolio Automation Agents",
+  "version": "1.0.0",
+  "description": "Subagents especializados para design no Doop, desenvolvimento Vite + Tailwind v4, revisão de QA/A11y e gestão de entregas no GitHub para m1caell.github.io.",
+  "suggestedPrompts": [
+    "Organize o backlog da reconstrução do portfólio em issues no GitHub",
+    "Sincronize o design system do canvas Doop com src/style.css",
+    "Implemente o frame aprovado do Doop e faça auditoria de A11y e build"
+  ]
+}
