@@ -145,6 +145,26 @@ export function initThemeSwitcher(): void {
     });
   }
 
+  let themeTransitionTimer: number | undefined;
+
+  const pulseThemeTransition = (): void => {
+    const root = document.documentElement;
+    root.classList.add("pt-theme-transitioning");
+    if (themeTransitionTimer !== undefined) {
+      window.clearTimeout(themeTransitionTimer);
+    }
+    themeTransitionTimer = window.setTimeout(() => {
+      root.classList.remove("pt-theme-transitioning");
+    }, 320);
+
+    const swatch = document.querySelector<HTMLElement>("[data-theme-swatch]");
+    if (swatch) {
+      swatch.classList.remove("is-pulsing");
+      void swatch.offsetWidth;
+      swatch.classList.add("is-pulsing");
+    }
+  };
+
   const allOptions = document.querySelectorAll<HTMLButtonElement>(
     "[data-theme-option]",
   );
@@ -153,6 +173,7 @@ export function initThemeSwitcher(): void {
       const nextSlug = option.dataset.themeOption ?? null;
       if (!isValidTheme(nextSlug)) return;
       saveTheme(nextSlug);
+      pulseThemeTransition();
       applyTheme(nextSlug);
       if (popover && !popover.hidden && popover.contains(option)) {
         setOpen(false, true);

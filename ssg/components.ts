@@ -42,7 +42,7 @@ export interface HeadOptions {
   readonly publishedTime?: string;
 }
 
-const ANTI_FOUC_SCRIPT = `(function(){var d=["dark","calcite-dark","inked-dark","urban-nocturne"];var v=["default","ink-wash","yacht-club","arctic-reflection","wraith"].concat(d);var t=null;try{t=localStorage.getItem("${THEME_STORAGE_KEY}");}catch(e){}if(!t||v.indexOf(t)===-1){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default";}var r=document.documentElement;r.dataset.theme=t;r.dataset.themeMode=d.indexOf(t)!==-1?"dark":"light";})();`;
+const ANTI_FOUC_SCRIPT = `(function(){var d=["dark","calcite-dark","inked-dark","urban-nocturne"];var v=["default","ink-wash","yacht-club","arctic-reflection","wraith"].concat(d);var t=null;try{t=localStorage.getItem("${THEME_STORAGE_KEY}");}catch(e){}if(!t||v.indexOf(t)===-1){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default";}var r=document.documentElement;r.dataset.theme=t;r.dataset.themeMode=d.indexOf(t)!==-1?"dark":"light";if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)&&"IntersectionObserver" in window){r.dataset.motion="ready";window.setTimeout(function(){if(!r.dataset.motionHydrated)delete r.dataset.motion;},2500);}})();`;
 
 export function renderDocumentHead(options: HeadOptions): string {
   const dict = getDictionary(options.locale);
@@ -252,7 +252,7 @@ export function renderSiteFooter(
     isNotFound ? ` data-i18n-404="${key}"` : "";
 
   return [
-    `<footer class="pt-footer">`,
+    `<footer class="pt-footer" data-reveal="line">`,
     `<div class="pt-footer-copy">`,
     `<p class="pt-footer-note"${i18nAttr("footerNote")}>${escapeHtml(dict.footer.note)}</p>`,
     `<p class="pt-footer-legal">${escapeHtml(dict.footer.legal)}</p>`,
@@ -307,7 +307,7 @@ export function renderSectionHeader(
     : "";
 
   return [
-    `<header class="pt-sec-head">`,
+    `<header class="pt-sec-head" data-reveal="line">`,
     `<div class="pt-sec-meta">`,
     `<span class="pt-sec-index"${indexAttr}>${escapeHtml(index)}</span>`,
     `<h2 class="pt-sec-title"${titleAttr}>${escapeHtml(title)}</h2>`,
@@ -331,7 +331,7 @@ export function renderProjectCard(
     .join("");
 
   return [
-    `<a class="pt-project-card" href="${escapeHtml(href)}">`,
+    `<a class="pt-project-card" href="${escapeHtml(href)}" data-reveal="up" data-spotlight>`,
     `<div class="pt-project-head">`,
     `<div class="pt-project-origin">`,
     `<span class="pt-project-client">${escapeHtml(project.client)}</span>`,
@@ -365,7 +365,7 @@ export function renderArticleCard(
   const formattedDate = formatShortDate(post.date, locale);
 
   return [
-    `<a class="pt-article-card" data-featured="${isFeatured ? "true" : "false"}" data-category="${escapeHtml(post.category)}" href="${escapeHtml(href)}">`,
+    `<a class="pt-article-card" data-featured="${isFeatured ? "true" : "false"}" data-category="${escapeHtml(post.category)}" href="${escapeHtml(href)}" data-reveal="up" data-spotlight>`,
     `<div class="pt-article-top">`,
     `<div class="pt-article-meta">`,
     `<span class="pt-article-cat">${escapeHtml(post.category)}</span>`,
@@ -394,7 +394,7 @@ export function renderRouteCard(
   const linkAttr = key ? ` data-route-card="${key}"` : "";
 
   return [
-    `<a class="pt-route-card" href="${escapeHtml(href)}"${linkAttr}>`,
+    `<a class="pt-route-card" href="${escapeHtml(href)}"${linkAttr} data-reveal="up" data-spotlight>`,
     `<div class="pt-route-top">`,
     `<span class="pt-route-path"${keyAttr("path")}>${escapeHtml(pathLabel)}</span>`,
     `<svg class="pt-route-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" /></svg>`,

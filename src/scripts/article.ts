@@ -15,10 +15,11 @@ function initReadingProgress(): void {
     const rect = article.getBoundingClientRect();
     const total = Math.max(1, article.offsetHeight - window.innerHeight * 0.65);
     const scrolled = Math.min(total, Math.max(0, -rect.top));
-    const percent = Math.round((scrolled / total) * 100);
+    const ratio = Math.max(0, Math.min(1, scrolled / total));
+    const percent = Math.round(ratio * 100);
 
     bar.setAttribute("aria-valuenow", String(percent));
-    fill.style.width = `${percent}%`;
+    fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
   };
 
   window.addEventListener(
@@ -118,6 +119,7 @@ function initCopyLink(): void {
       const defaultLabel = btn.dataset.labelDefault ?? "Copiar link";
       const copiedLabel = btn.dataset.labelCopied ?? "Link copiado!";
       btn.textContent = copiedLabel;
+      btn.dataset.copied = "true";
       if (statusEl) {
         statusEl.textContent = copiedLabel;
       }
@@ -127,6 +129,7 @@ function initCopyLink(): void {
       }
       resetTimer = window.setTimeout(() => {
         btn.textContent = defaultLabel;
+        delete btn.dataset.copied;
         if (statusEl) statusEl.textContent = "";
       }, 2500);
     });
@@ -147,10 +150,25 @@ function initBlogFilters(): void {
       for (const b of buttons) {
         b.setAttribute("aria-pressed", b === button ? "true" : "false");
       }
+      let visibleIndex = 0;
       for (const card of cards) {
         const category = card.dataset.category ?? "";
         const visible = filter === "__all__" || category === filter;
         card.hidden = !visible;
+        if (visible) {
+          card.dataset.revealed = "true";
+          card.dataset.revealDone = "true";
+          delete card.dataset.filterEnter;
+          card.style.setProperty(
+            "--filter-delay",
+            `${Math.min(visibleIndex * 45, 270)}ms`,
+          );
+          void card.offsetWidth;
+          card.dataset.filterEnter = "true";
+          visibleIndex += 1;
+        } else {
+          delete card.dataset.filterEnter;
+        }
       }
     });
   }

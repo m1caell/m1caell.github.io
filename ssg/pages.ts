@@ -41,12 +41,18 @@ function renderShellPage(params: {
 }): string {
   const dict = getDictionary(params.locale);
   const dataPage = params.pageType ? ` data-page="${params.pageType}"` : "";
+  const globalScrollProgress =
+    params.pageType !== "article"
+      ? `<div aria-hidden="true" class="pt-scroll-progress" data-scroll-progress><span class="pt-scroll-progress-bar" data-scroll-progress-bar></span></div>`
+      : "";
+  const backToTopButton = `<button type="button" class="pt-back-to-top" data-back-to-top aria-label="${escapeHtml(dict.footer.backToTop)}" hidden><svg class="pt-back-to-top-ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="pt-back-to-top-track" cx="22" cy="22" r="20" /><circle class="pt-back-to-top-progress" data-back-to-top-progress cx="22" cy="22" r="20" /></svg><svg class="pt-back-to-top-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" /></svg></button>`;
 
   return [
     `<!doctype html>`,
     `<html lang="${dict.htmlLang}">`,
     params.head,
     `<body class="min-h-screen antialiased"${dataPage}>`,
+    globalScrollProgress,
     renderSkipLink(params.locale, params.isNotFound),
     `<div class="page-shell">`,
     params.header,
@@ -56,6 +62,7 @@ function renderShellPage(params: {
     `</main>`,
     params.footer,
     `</div>`,
+    backToTopButton,
     `<script type="module" src="/src/main.ts"></script>`,
     `</body>`,
     `</html>`,
@@ -80,7 +87,7 @@ function buildHomePage(data: PortfolioLocaleData): GeneratedPage {
   const specsHtml = site.specs
     .map((spec) =>
       [
-        `<div class="spec-item">`,
+        `<div class="spec-item" data-reveal="up">`,
         `<span class="block font-mono text-xs tracking-[0.08em] text-[var(--color-ink-muted)] uppercase">${escapeHtml(spec.label)}</span>`,
         `<span class="mt-1.5 block text-sm font-medium text-[var(--color-ink)]">${escapeHtml(spec.value)}</span>`,
         `</div>`,
@@ -100,23 +107,23 @@ function buildHomePage(data: PortfolioLocaleData): GeneratedPage {
 
   const main = [
     `<section id="sobre" aria-labelledby="hero-title" class="pt-12 pb-10 md:pt-20 md:pb-16">`,
-    `<div class="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center md:mb-9">`,
+    `<div class="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center md:mb-9" data-reveal="fade">`,
     `<span class="font-mono text-xs tracking-[0.08em] text-[var(--color-accent)] uppercase">${escapeHtml(dict.home.heroEyebrow)}</span>`,
     `<span class="inline-flex items-center gap-2 rounded-[var(--radius-full)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 font-mono text-xs text-[var(--color-ink-muted)] md:px-3.5">`,
-    `<span aria-hidden="true" class="inline-block h-[7px] w-[7px] rounded-[var(--radius-full)] bg-[var(--color-accent)]"></span>`,
+    `<span aria-hidden="true" class="pt-status-dot inline-block h-[7px] w-[7px] rounded-[var(--radius-full)] bg-[var(--color-accent)]"></span>`,
     escapeHtml(site.locationBadge),
     `</span>`,
     `</div>`,
     `<div class="grid grid-cols-1 items-center gap-8 md:grid-cols-[minmax(0,1fr)_320px] md:gap-14">`,
     `<div>`,
-    `<h1 id="hero-title" class="font-sans text-[36px] leading-[1.15] font-semibold tracking-[-0.025em] text-[var(--color-ink)] md:text-[52px] md:leading-[1.12] md:tracking-[-0.03em]">${escapeHtml(site.name)}</h1>`,
-    `<p class="mt-3.5 text-balance font-sans text-[22px] leading-[1.32] font-medium tracking-[-0.015em] text-[var(--color-ink)] md:text-[28px] md:leading-[1.3] md:tracking-[-0.02em]">`,
+    `<h1 id="hero-title" class="font-sans text-[36px] leading-[1.15] font-semibold tracking-[-0.025em] text-[var(--color-ink)] md:text-[52px] md:leading-[1.12] md:tracking-[-0.03em]" data-reveal="up" data-reveal-delay="50">${escapeHtml(site.name)}</h1>`,
+    `<p class="mt-3.5 text-balance font-sans text-[22px] leading-[1.32] font-medium tracking-[-0.015em] text-[var(--color-ink)] md:text-[28px] md:leading-[1.3] md:tracking-[-0.02em]" data-reveal="up" data-reveal-delay="110">`,
     escapeHtml(site.heroLeadPrefix),
     `<em class="font-display font-normal italic text-[var(--color-accent)]">${escapeHtml(site.heroLeadEmphasis)}</em>`,
     escapeHtml(site.heroLeadSuffix),
     `</p>`,
-    `<p class="mt-4.5 text-sm leading-[1.6] text-[var(--color-ink-muted)] md:mt-5 md:text-base">${escapeHtml(site.heroBio)}</p>`,
-    `<div class="mt-7 flex flex-wrap items-center gap-3 md:mt-8">`,
+    `<p class="mt-4.5 text-sm leading-[1.6] text-[var(--color-ink-muted)] md:mt-5 md:text-base" data-reveal="up" data-reveal-delay="170">${escapeHtml(site.heroBio)}</p>`,
+    `<div class="mt-7 flex flex-wrap items-center gap-3 md:mt-8" data-reveal="up" data-reveal-delay="230">`,
     renderButton("#projetos", dict.home.ctaProjects, "primary"),
     renderButton("#blog", dict.home.ctaArticles, "secondary"),
     `<nav aria-label="${escapeHtml(dict.home.socialAria)}" class="flex w-full flex-wrap items-center gap-4 pt-1 md:ml-2 md:w-auto md:gap-3 md:border-l md:border-[var(--color-border)] md:pt-0 md:pl-4">`,
@@ -127,9 +134,9 @@ function buildHomePage(data: PortfolioLocaleData): GeneratedPage {
     `</nav>`,
     `</div>`,
     `</div>`,
-    `<figure class="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-3">`,
+    `<figure class="pt-portrait-frame rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-3" data-reveal="scale" data-reveal-delay="140" data-spotlight>`,
     `<div class="aspect-square w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-muted)]">`,
-    `<img src="${escapeHtml(site.portrait)}" alt="${escapeHtml(dict.home.portraitAlt)}" width="533" height="800" decoding="async" fetchpriority="high" class="block h-full w-full origin-[50%_24%] scale-[1.12] object-cover object-[50%_14%]" />`,
+    `<img src="${escapeHtml(site.portrait)}" alt="${escapeHtml(dict.home.portraitAlt)}" width="533" height="800" decoding="async" fetchpriority="high" class="pt-portrait-img block h-full w-full origin-[50%_24%] object-cover object-[50%_14%]" data-scroll-parallax="14" />`,
     `</div>`,
     `<figcaption class="flex items-center justify-between gap-2 px-0.5 pt-2.5 font-mono text-xs tracking-[0.04em] text-[var(--color-ink-muted)]">`,
     `<span>${escapeHtml(dict.home.portraitCaptionName)}</span>`,
@@ -137,8 +144,8 @@ function buildHomePage(data: PortfolioLocaleData): GeneratedPage {
     `</figcaption>`,
     `</figure>`,
     `</div>`,
-    `<div class="mt-8 grid grid-cols-1 border-y border-[var(--color-border)] md:mt-16 md:grid-cols-3 md:py-6">${specsHtml}</div>`,
-    `<p class="mt-4 font-mono text-xs leading-[1.6] text-[var(--color-ink-muted)]">${escapeHtml(dict.home.corporateClientsLabel)}: ${escapeHtml(site.corporateClients)}</p>`,
+    `<div class="mt-8 grid grid-cols-1 border-y border-[var(--color-border)] md:mt-16 md:grid-cols-3 md:py-6" data-reveal-stagger="70">${specsHtml}</div>`,
+    `<p class="mt-4 font-mono text-xs leading-[1.6] text-[var(--color-ink-muted)]" data-reveal="fade">${escapeHtml(dict.home.corporateClientsLabel)}: ${escapeHtml(site.corporateClients)}</p>`,
     `</section>`,
     `<section id="projetos" aria-label="${escapeHtml(dict.home.projectsTitle)}" class="py-6 pb-14 md:py-10 md:pb-20">`,
     renderSectionHeader(
@@ -147,7 +154,7 @@ function buildHomePage(data: PortfolioLocaleData): GeneratedPage {
       projectsHref,
       dict.home.projectsAction,
     ),
-    `<div class="mt-6 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-2 md:gap-7">${projectsHtml}</div>`,
+    `<div class="mt-6 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-2 md:gap-7" data-reveal-stagger="80">${projectsHtml}</div>`,
     `</section>`,
     `<section id="blog" aria-label="${escapeHtml(dict.home.blogTitle)}" class="pt-2 pb-14 md:pt-4 md:pb-[88px]">`,
     renderSectionHeader(
@@ -156,8 +163,8 @@ function buildHomePage(data: PortfolioLocaleData): GeneratedPage {
       blogHref,
       dict.home.blogAction,
     ),
-    `<p class="mt-3 max-w-[680px] text-sm leading-[1.6] text-[var(--color-ink-muted)] md:text-base">${escapeHtml(dict.home.blogIntro)}</p>`,
-    `<div class="mt-6 grid grid-cols-1 gap-4 md:mt-8 md:grid-cols-3 md:gap-6">${postsHtml}</div>`,
+    `<p class="mt-3 max-w-[680px] text-sm leading-[1.6] text-[var(--color-ink-muted)] md:text-base" data-reveal="up">${escapeHtml(dict.home.blogIntro)}</p>`,
+    `<div class="mt-6 grid grid-cols-1 gap-4 md:mt-8 md:grid-cols-3 md:gap-6" data-reveal-stagger="80">${postsHtml}</div>`,
     `</section>`,
   ].join("\n");
 
@@ -214,7 +221,7 @@ function buildProjectsPage(data: PortfolioLocaleData): GeneratedPage {
         .join("");
 
       return [
-        `<article id="${escapeHtml(project.slug)}" class="scroll-mt-6 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)]">`,
+        `<article id="${escapeHtml(project.slug)}" class="pt-case-card scroll-mt-6 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)]" data-reveal="up" data-spotlight>`,
         `<div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] bg-[var(--color-surface-muted)] px-5 py-3.5 md:px-7">`,
         `<div class="flex flex-wrap items-center gap-2 font-mono text-xs">`,
         `<span class="font-medium tracking-[0.04em] text-[var(--color-ink)] uppercase">${escapeHtml(project.client)}</span>`,
@@ -245,7 +252,7 @@ function buildProjectsPage(data: PortfolioLocaleData): GeneratedPage {
   const educationHtml = dict.projectsPage.educationItems
     .map((item) =>
       [
-        `<div class="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6">`,
+        `<div class="pt-edu-card rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6" data-reveal="up" data-spotlight>`,
         `<span class="font-mono text-xs tracking-[0.06em] text-[var(--color-accent)] uppercase">${escapeHtml(item.period)} · ${escapeHtml(item.institution)}</span>`,
         `<h3 class="mt-2 font-sans text-lg font-semibold tracking-[-0.015em] text-[var(--color-ink)]">${escapeHtml(item.title)}</h3>`,
         `</div>`,
@@ -255,15 +262,15 @@ function buildProjectsPage(data: PortfolioLocaleData): GeneratedPage {
 
   const main = [
     `<header class="border-b border-[var(--color-border)] pt-10 pb-10 md:pt-14 md:pb-12">`,
-    `<div class="mb-6 flex items-center justify-between gap-4">`,
+    `<div class="mb-6 flex items-center justify-between gap-4" data-reveal="fade">`,
     `<a class="back-link" href="${homeHref}">`,
     `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" /></svg>`,
     `<span>${escapeHtml(dict.projectsPage.backHome)}</span>`,
     `</a>`,
     `<span class="font-mono text-xs tracking-[0.08em] text-[var(--color-accent)] uppercase">${escapeHtml(dict.projectsPage.eyebrow)}</span>`,
     `</div>`,
-    `<h1 class="max-w-[780px] font-sans text-[32px] leading-[1.15] font-semibold tracking-[-0.03em] text-[var(--color-ink)] md:text-[44px]">${escapeHtml(dict.projectsPage.heading)}</h1>`,
-    `<p class="mt-4 max-w-[680px] text-base leading-[1.6] text-[var(--color-ink-muted)] md:text-lg">${escapeHtml(dict.projectsPage.lead)}</p>`,
+    `<h1 class="max-w-[780px] font-sans text-[32px] leading-[1.15] font-semibold tracking-[-0.03em] text-[var(--color-ink)] md:text-[44px]" data-reveal="up" data-reveal-delay="60">${escapeHtml(dict.projectsPage.heading)}</h1>`,
+    `<p class="mt-4 max-w-[680px] text-base leading-[1.6] text-[var(--color-ink-muted)] md:text-lg" data-reveal="up" data-reveal-delay="120">${escapeHtml(dict.projectsPage.lead)}</p>`,
     `</header>`,
     `<section class="flex flex-col gap-6 py-10 md:gap-8 md:py-14" aria-label="${escapeHtml(dict.projectsPage.heading)}">${casesHtml}</section>`,
     `<section class="pt-4 pb-16 md:pb-20" aria-label="${escapeHtml(dict.projectsPage.educationTitle)}">`,
@@ -273,8 +280,8 @@ function buildProjectsPage(data: PortfolioLocaleData): GeneratedPage {
       homeHref,
       dict.projectsPage.backHome,
     ),
-    `<div class="mt-6 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-3">${educationHtml}</div>`,
-    `<p class="mt-8 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-5 py-4 font-mono text-xs leading-[1.6] text-[var(--color-ink-muted)]">`,
+    `<div class="mt-6 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-3" data-reveal-stagger="80">${educationHtml}</div>`,
+    `<p class="mt-8 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-5 py-4 font-mono text-xs leading-[1.6] text-[var(--color-ink-muted)]" data-reveal="fade">`,
     `${escapeHtml(dict.projectsPage.clientsHeading)}: <span class="text-[var(--color-ink)]">${escapeHtml(site.corporateClients)}</span>`,
     `</p>`,
     `</section>`,
@@ -334,7 +341,7 @@ function buildBlogIndexPage(data: PortfolioLocaleData): GeneratedPage {
   const filtersHtml =
     categories.length > 1
       ? [
-          `<div class="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="${escapeHtml(dict.blogPage.filterAria)}">`,
+          `<div class="mt-6 flex flex-wrap items-center gap-2" role="group" aria-label="${escapeHtml(dict.blogPage.filterAria)}" data-reveal="up" data-reveal-delay="170">`,
           `<button type="button" class="pt-filter-btn" data-blog-filter="__all__" aria-pressed="true">${escapeHtml(dict.blogPage.allCategories)}</button>`,
           ...categories.map(
             (cat) =>
@@ -350,16 +357,16 @@ function buildBlogIndexPage(data: PortfolioLocaleData): GeneratedPage {
 
   const main = [
     `<header class="border-b border-[var(--color-border)] pt-10 pb-10 md:pt-14 md:pb-12">`,
-    `<div class="mb-5 flex flex-wrap items-center justify-between gap-3">`,
+    `<div class="mb-5 flex flex-wrap items-center justify-between gap-3" data-reveal="fade">`,
     `<span class="font-mono text-xs tracking-[0.08em] text-[var(--color-accent)] uppercase">${escapeHtml(dict.blogPage.eyebrow)}</span>`,
     `<span class="font-mono text-xs text-[var(--color-ink-muted)]">${posts.length} ${escapeHtml(countLabel)}</span>`,
     `</div>`,
-    `<h1 class="font-display text-[36px] leading-[1.14] font-medium tracking-[-0.02em] text-[var(--color-ink)] md:text-[50px]">${escapeHtml(dict.blogPage.heading)}</h1>`,
-    `<p class="mt-4 max-w-[680px] text-base leading-[1.6] text-[var(--color-ink-muted)] md:text-lg">${escapeHtml(dict.blogPage.lead)}</p>`,
+    `<h1 class="font-display text-[36px] leading-[1.14] font-medium tracking-[-0.02em] text-[var(--color-ink)] md:text-[50px]" data-reveal="up" data-reveal-delay="60">${escapeHtml(dict.blogPage.heading)}</h1>`,
+    `<p class="mt-4 max-w-[680px] text-base leading-[1.6] text-[var(--color-ink-muted)] md:text-lg" data-reveal="up" data-reveal-delay="120">${escapeHtml(dict.blogPage.lead)}</p>`,
     filtersHtml,
     `</header>`,
     `<section class="py-10 pb-16 md:py-14 md:pb-24" aria-label="${escapeHtml(dict.blogPage.heading)}">`,
-    `<div class="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3" data-blog-grid>${postsHtml}</div>`,
+    `<div class="grid grid-cols-1 gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3" data-blog-grid data-reveal-stagger="75">${postsHtml}</div>`,
     `</section>`,
   ].join("\n");
 
@@ -441,35 +448,35 @@ function buildBlogArticlePage(
     .map((rel) => renderArticleCard(rel, locale, false))
     .join("");
 
-  const progressBar = `<div role="progressbar" data-reading-progress aria-label="${escapeHtml(dict.article.readingProgressLabel)}" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="sticky top-0 z-30 h-[2px] w-full bg-[var(--color-border)]"><div data-reading-progress-fill class="h-full w-0 bg-[var(--color-accent)] transition-[width] duration-75"></div></div>`;
+  const progressBar = `<div role="progressbar" data-reading-progress aria-label="${escapeHtml(dict.article.readingProgressLabel)}" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" class="sticky top-0 z-30 h-[2px] w-full bg-[var(--color-border)]"><div data-reading-progress-fill class="h-full w-full origin-left scale-x-0 bg-[var(--color-accent)] will-change-transform"></div></div>`;
 
   const metaLine = `${formattedDate} · ${post.readTime} min ${dict.article.readTimeSuffix} · ${dict.article.updatedPrefix} ${updatedMonthYear}`;
 
   const main = [
     `<header class="border-b border-[var(--color-border)] pt-7 pb-8 md:pt-10 md:pb-12">`,
-    `<div class="mb-5 flex items-center justify-between gap-3 md:mb-7">`,
+    `<div class="mb-5 flex items-center justify-between gap-3 md:mb-7" data-reveal="fade">`,
     `<a class="back-link" href="${blogHref}">`,
     `<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" /></svg>`,
     `<span>${escapeHtml(dict.article.backToBlog)}</span>`,
     `</a>`,
     `<span class="font-mono text-xs tracking-[0.06em] whitespace-nowrap text-[var(--color-accent)] uppercase md:tracking-[0.08em]">${escapeHtml(dict.article.eyebrow)}</span>`,
     `</div>`,
-    `<div class="mb-4 flex flex-wrap items-center gap-2.5 md:mb-5 md:gap-3.5">`,
+    `<div class="mb-4 flex flex-wrap items-center gap-2.5 md:mb-5 md:gap-3.5" data-reveal="fade" data-reveal-delay="40">`,
     renderTag(post.category, "accent"),
     `<span class="font-mono text-xs text-[var(--color-ink-muted)]">${escapeHtml(metaLine)}</span>`,
     `</div>`,
-    `<h1 class="max-w-[880px] text-balance font-display text-[36px] leading-[1.18] font-medium tracking-[-0.02em] text-[var(--color-ink)] md:text-[52px] md:leading-[1.12]">${escapeHtml(post.title)}</h1>`,
-    `<p class="mt-4 max-w-[720px] text-pretty text-base leading-[1.6] text-[var(--color-ink-muted)] md:mt-5 md:text-lg">${escapeHtml(post.excerpt)}</p>`,
-    `<div class="mt-7 grid grid-cols-1 border-t border-[var(--color-border)] md:mt-10 md:grid-cols-3 md:pt-6">`,
-    `<div class="spec-item">`,
+    `<h1 class="max-w-[880px] text-balance font-display text-[36px] leading-[1.18] font-medium tracking-[-0.02em] text-[var(--color-ink)] md:text-[52px] md:leading-[1.12]" data-reveal="up" data-reveal-delay="80">${escapeHtml(post.title)}</h1>`,
+    `<p class="mt-4 max-w-[720px] text-pretty text-base leading-[1.6] text-[var(--color-ink-muted)] md:mt-5 md:text-lg" data-reveal="up" data-reveal-delay="140">${escapeHtml(post.excerpt)}</p>`,
+    `<div class="mt-7 grid grid-cols-1 border-t border-[var(--color-border)] md:mt-10 md:grid-cols-3 md:pt-6" data-reveal-stagger="70">`,
+    `<div class="spec-item" data-reveal="up">`,
     `<span class="block font-mono text-xs tracking-[0.08em] text-[var(--color-ink-muted)] uppercase">${escapeHtml(dict.article.authorLabel)}</span>`,
     `<span class="mt-1.5 block text-sm font-medium text-[var(--color-ink)]">${escapeHtml(site.name)} · ${escapeHtml(post.authorRole)}</span>`,
     `</div>`,
-    `<div class="spec-item">`,
+    `<div class="spec-item" data-reveal="up">`,
     `<span class="block font-mono text-xs tracking-[0.08em] text-[var(--color-ink-muted)] uppercase">${escapeHtml(dict.article.contextLabel)}</span>`,
     `<span class="mt-1.5 block text-sm font-medium text-[var(--color-ink)]">${escapeHtml(post.context)}</span>`,
     `</div>`,
-    `<div class="spec-item">`,
+    `<div class="spec-item" data-reveal="up">`,
     `<span class="block font-mono text-xs tracking-[0.08em] text-[var(--color-ink-muted)] uppercase">${escapeHtml(dict.article.stackLabel)}</span>`,
     `<span class="mt-1.5 block text-sm font-medium text-[var(--color-ink)]">${escapeHtml(post.stackSummary)}</span>`,
     `</div>`,
@@ -490,7 +497,7 @@ function buildBlogArticlePage(
     `<a class="action-link" href="${escapeHtml(site.social.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>`,
     `</div>`,
     `</div>`,
-    `<section aria-label="${escapeHtml(dict.article.aboutAuthor)}" class="mt-9 flex flex-col gap-2.5 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-7">`,
+    `<section aria-label="${escapeHtml(dict.article.aboutAuthor)}" class="relative mt-9 flex flex-col gap-2.5 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-7" data-reveal="up" data-spotlight>`,
     `<span class="font-mono text-xs tracking-[0.08em] text-[var(--color-accent)] uppercase">${escapeHtml(dict.article.aboutAuthor)}</span>`,
     `<h3 class="m-0 font-sans text-xl font-semibold tracking-[-0.02em] text-[var(--color-ink)]">${escapeHtml(site.name)}</h3>`,
     `<p class="m-0 text-sm leading-[1.6] text-[var(--color-ink-muted)]">${escapeHtml(site.authorBio)}</p>`,
@@ -503,11 +510,11 @@ function buildBlogArticlePage(
     posts.length > 1
       ? [
           `<nav aria-label="${escapeHtml(dict.article.navArticlesAria)}" class="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">`,
-          `<a class="nav-post" href="${locale === "pt" ? `/blog/${prevPost.slug}/` : `/en/blog/${prevPost.slug}/`}">`,
+          `<a class="nav-post" href="${locale === "pt" ? `/blog/${prevPost.slug}/` : `/en/blog/${prevPost.slug}/`}" data-reveal="up" data-spotlight>`,
           `<span class="font-mono text-xs text-[var(--color-ink-muted)]">${escapeHtml(dict.article.prevArticle)}</span>`,
           `<span class="font-display text-base leading-[1.35] font-medium text-[var(--color-ink)]">${escapeHtml(prevPost.title)}</span>`,
           `</a>`,
-          `<a class="nav-post md:items-end md:text-right" href="${locale === "pt" ? `/blog/${nextPost.slug}/` : `/en/blog/${nextPost.slug}/`}">`,
+          `<a class="nav-post md:items-end md:text-right" href="${locale === "pt" ? `/blog/${nextPost.slug}/` : `/en/blog/${nextPost.slug}/`}" data-reveal="up" data-spotlight>`,
           `<span class="font-mono text-xs text-[var(--color-ink-muted)]">${escapeHtml(dict.article.nextArticle)}</span>`,
           `<span class="font-display text-base leading-[1.35] font-medium text-[var(--color-ink)]">${escapeHtml(nextPost.title)}</span>`,
           `</a>`,
@@ -520,7 +527,7 @@ function buildBlogArticlePage(
     `<span class="mb-3 block font-mono text-xs tracking-[0.08em] text-[var(--color-ink-muted)] uppercase">${escapeHtml(dict.article.tocTitle)}</span>`,
     `<nav aria-label="${escapeHtml(dict.article.tocAria)}" class="flex flex-col border-l border-[var(--color-border)]">${tocHtml}</nav>`,
     `</div>`,
-    `<div class="flex flex-col gap-3.5 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5">`,
+    `<div class="flex flex-col gap-3.5 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5" data-reveal="up">`,
     `<span class="font-mono text-xs tracking-[0.08em] text-[var(--color-ink-muted)] uppercase">${escapeHtml(dict.article.detailsTitle)}</span>`,
     `<dl class="flex flex-col gap-3 font-mono text-xs">`,
     `<div class="flex justify-between gap-3 border-t border-[var(--color-border)] pt-2.5"><dt class="text-[var(--color-ink-muted)]">${escapeHtml(dict.article.publishedLabel)}</dt><dd class="text-right text-[var(--color-ink)]">${escapeHtml(formattedDate)}</dd></div>`,
@@ -529,7 +536,7 @@ function buildBlogArticlePage(
     `<div class="flex justify-between gap-3 border-t border-[var(--color-border)] pt-2.5"><dt class="text-[var(--color-ink-muted)]">${escapeHtml(dict.article.seriesLabel)}</dt><dd class="text-right text-[var(--color-ink)]">${escapeHtml(post.series)}</dd></div>`,
     `</dl>`,
     `</div>`,
-    `<div class="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-5">`,
+    `<div class="flex flex-col gap-2 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface-muted)] p-5" data-reveal="up">`,
     `<p class="text-sm leading-[1.5] text-[var(--color-ink-muted)]">${escapeHtml(dict.article.contactPrompt)}</p>`,
     `<a class="action-link self-start pl-0 text-[var(--color-accent)]" href="mailto:${escapeHtml(site.social.email)}">${escapeHtml(dict.article.contactCta)}</a>`,
     `</div>`,
@@ -544,7 +551,7 @@ function buildBlogArticlePage(
             blogHref,
             dict.article.relatedAction,
           ),
-          `<div class="mt-6 grid grid-cols-1 gap-4 md:mt-8 md:grid-cols-2 md:gap-6">${relatedHtml}</div>`,
+          `<div class="mt-6 grid grid-cols-1 gap-4 md:mt-8 md:grid-cols-2 md:gap-6" data-reveal-stagger="80">${relatedHtml}</div>`,
           `</section>`,
         ].join("")
       : "",
@@ -607,19 +614,19 @@ function buildNotFoundPage(allData: PortfolioData): GeneratedPage {
 
   const main = [
     `<section aria-labelledby="erro-404-title" class="pt-10 pb-9 md:pt-[72px] md:pb-16">`,
-    `<div class="mb-6 flex flex-col items-start justify-between gap-2.5 sm:flex-row sm:items-center md:mb-10">`,
+    `<div class="mb-6 flex flex-col items-start justify-between gap-2.5 sm:flex-row sm:items-center md:mb-10" data-reveal="fade">`,
     `<span class="font-mono text-xs tracking-[0.08em] text-[var(--color-accent)] uppercase" data-i18n-404="eyebrow">${escapeHtml(dict.notFound.eyebrow)}</span>`,
     `<span class="inline-flex items-center gap-2 rounded-[var(--radius-full)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 font-mono text-xs text-[var(--color-ink-muted)] md:px-3.5">`,
-    `<span aria-hidden="true" class="inline-block h-[7px] w-[7px] rounded-[var(--radius-full)] bg-[var(--color-accent)]"></span>`,
+    `<span aria-hidden="true" class="pt-status-dot inline-block h-[7px] w-[7px] rounded-[var(--radius-full)] bg-[var(--color-accent)]"></span>`,
     `<span data-i18n-404="pill">${escapeHtml(dict.notFound.pill)}</span>`,
     `</span>`,
     `</div>`,
     `<div class="grid grid-cols-1 items-start gap-8 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] md:gap-14">`,
     `<div>`,
-    `<p aria-hidden="true" class="font-display text-[76px] leading-[0.96] font-normal tracking-[-0.04em] text-[var(--color-ink)] md:text-[112px] md:leading-[0.92]">4<span class="italic text-[var(--color-accent)]">0</span>4</p>`,
-    `<h1 id="erro-404-title" class="mt-4 text-balance font-sans text-[22px] leading-[1.3] font-semibold tracking-[-0.02em] text-[var(--color-ink)] md:mt-6 md:text-[28px] md:tracking-[-0.025em]" data-i18n-404="heading">${escapeHtml(dict.notFound.heading)}</h1>`,
-    `<p class="mt-3 max-w-[540px] text-sm leading-[1.6] text-[var(--color-ink-muted)] md:mt-3.5 md:text-base" data-i18n-404="body">${escapeHtml(dict.notFound.body)}</p>`,
-    `<div class="mt-6 flex flex-wrap items-center gap-3 md:mt-8 md:gap-3.5">`,
+    `<p aria-hidden="true" class="font-display text-[76px] leading-[0.96] font-normal tracking-[-0.04em] text-[var(--color-ink)] md:text-[112px] md:leading-[0.92]" data-reveal="up" data-reveal-delay="50" data-scroll-parallax="16">4<span class="italic text-[var(--color-accent)]">0</span>4</p>`,
+    `<h1 id="erro-404-title" class="mt-4 text-balance font-sans text-[22px] leading-[1.3] font-semibold tracking-[-0.02em] text-[var(--color-ink)] md:mt-6 md:text-[28px] md:tracking-[-0.025em]" data-i18n-404="heading" data-reveal="up" data-reveal-delay="100">${escapeHtml(dict.notFound.heading)}</h1>`,
+    `<p class="mt-3 max-w-[540px] text-sm leading-[1.6] text-[var(--color-ink-muted)] md:mt-3.5 md:text-base" data-i18n-404="body" data-reveal="up" data-reveal-delay="150">${escapeHtml(dict.notFound.body)}</p>`,
+    `<div class="mt-6 flex flex-wrap items-center gap-3 md:mt-8 md:gap-3.5" data-reveal="up" data-reveal-delay="200">`,
     renderButton(
       "/",
       dict.notFound.ctaHome,
@@ -634,7 +641,7 @@ function buildNotFoundPage(allData: PortfolioData): GeneratedPage {
     ),
     `</div>`,
     `</div>`,
-    `<aside aria-label="${escapeHtml(dict.notFound.diagTitle)}" class="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)]">`,
+    `<aside aria-label="${escapeHtml(dict.notFound.diagTitle)}" class="relative overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)]" data-reveal="scale" data-reveal-delay="140" data-spotlight>`,
     `<div class="flex items-center justify-between gap-2.5 border-b border-[var(--color-border)] bg-[var(--color-surface-muted)] px-4 py-3 md:px-5">`,
     `<span class="font-mono text-xs tracking-[0.06em] text-[var(--color-ink-muted)] uppercase md:tracking-[0.08em]" data-i18n-404="diagTitle">${escapeHtml(dict.notFound.diagTitle)}</span>`,
     renderTag(dict.notFound.diagTag, "accent", 'data-i18n-404="diagTag"'),
@@ -668,7 +675,7 @@ function buildNotFoundPage(allData: PortfolioData): GeneratedPage {
         actionHrefAttr: "data-nav-home",
       },
     ),
-    `<div class="mt-5 grid grid-cols-1 gap-3.5 md:mt-7 md:grid-cols-3 md:gap-6">`,
+    `<div class="mt-5 grid grid-cols-1 gap-3.5 md:mt-7 md:grid-cols-3 md:gap-6" data-reveal-stagger="80">`,
     renderRouteCard(
       "/",
       dict.notFound.routes.home.path,

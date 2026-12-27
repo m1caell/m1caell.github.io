@@ -171,5 +171,6 @@ export const en: UiDictionary = {
     navAria: "Footer links",
     email: "Email",
     blog: "Blog",
+    backToTop: "Back to top",
   },
 };

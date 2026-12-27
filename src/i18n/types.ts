@@ -148,5 +148,6 @@ export interface UiDictionary {
     readonly navAria: string;
     readonly email: string;
     readonly blog: string;
+    readonly backToTop: string;
   };
 }
