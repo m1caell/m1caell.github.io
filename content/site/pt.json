@@ -1,0 +1,34 @@
+{
+  "title": "Pablo Trindade — Engenheiro de Software Sênior",
+  "description": "Engenheiro de Software Sênior & Líder de Engenharia projetando arquiteturas escaláveis, sistemas distribuídos, plataformas multiplataforma e soluções com IA.",
+  "name": "Pablo Trindade",
+  "handle": "/ m1caell",
+  "locationBadge": "São Leopoldo, RS · CWI Software",
+  "heroLeadPrefix": "Engenheiro de Software Sênior & Líder de Engenharia projetando ",
+  "heroLeadEmphasis": "arquiteturas escaláveis",
+  "heroLeadSuffix": " de ponta a ponta.",
+  "heroBio": "Com raízes em infraestrutura e redes e quase 9 anos na CWI Software, atuo desde 2018 na construção de sistemas distribuídos, microsserviços, plataformas multiplataforma e soluções internas impulsionadas por Inteligência Artificial.",
+  "authorBio": "Engenheiro de Software Sênior na CWI Software (São Leopoldo, RS), atuando desde 2018 em sistemas distribuídos, plataformas multiplataforma e soluções com IA. Pós-graduado em IA Aplicada (UNIPDS) e Dev Leadership (FIAP).",
+  "portrait": "/uploads/pablo-trindade.jpg",
+  "specs": [
+    {
+      "label": "Atuação Atual",
+      "value": "Eng. de Software Sênior · CWI (Riachuelo)"
+    },
+    {
+      "label": "Arquitetura & Stack",
+      "value": "TypeScript · React / Native · Electron · Java · AWS"
+    },
+    {
+      "label": "Formação & Liderança",
+      "value": "Pós IA Aplicada (UNIPDS) · Dev Leadership (FIAP) · ADS"
+    }
+  ],
+  "corporateClients": "Riachuelo · Unimed · Vivo · Coca-Cola · Canal Off · Arezzo&Co",
+  "social": {
+    "github": "https://github.com/m1caell",
+    "linkedin": "https://www.linkedin.com/in/pablo-micael-alves-trindade/",
+    "codepen": "https://codepen.io/m1caell/",
+    "email": "pablotrindade93@gmail.com"
+  }
+}
