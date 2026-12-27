@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { Plugin } from "vite";
 import { loadPortfolioData } from "./content.ts";
@@ -114,8 +115,19 @@ export function portfolioSsgPlugin(): Plugin {
 
         if (pathname === "/admin") {
           res.statusCode = 302;
-          res.setHeader("Location", "/admin/");
+          res.setHeader("Location", `/admin/${urlObj.search}`);
           res.end();
+          return;
+        }
+
+        if (pathname === "/admin/" || pathname === "/admin/index.html") {
+          const adminHtml = readFileSync(
+            join(rootDir, "public", "admin", "index.html"),
+            "utf8",
+          );
+          res.statusCode = 200;
+          res.setHeader("Content-Type", "text/html; charset=utf-8");
+          res.end(adminHtml);
           return;
         }
 
