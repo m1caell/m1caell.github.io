@@ -2,30 +2,13 @@ import { defineConfig, type Plugin } from "vite";
 import tailwindcss from "@tailwindcss/vite";
 import { minify } from "html-minifier-terser";
 import { readdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
-import { join, parse, resolve } from "node:path";
+import { join } from "node:path";
 import { gzipSync, brotliCompressSync, constants } from "node:zlib";
-
-/**
- * Descobre automaticamente todas as páginas HTML estáticas na raiz do projeto
- * (ex.: index.html, projetos.html, sobre.html) sem incluir subdiretórios como old-website/.
- */
-function getHtmlInputs(): Record<string, string> {
-  const rootDir = process.cwd();
-  const inputs: Record<string, string> = {};
-
-  for (const entry of readdirSync(rootDir, { withFileTypes: true })) {
-    if (entry.isFile() && entry.name.endsWith(".html")) {
-      const { name } = parse(entry.name);
-      inputs[name] = resolve(rootDir, entry.name);
-    }
-  }
-
-  return inputs;
-}
+import { portfolioSsgPlugin } from "./ssg/plugin.ts";
 
 /**
  * Plugin de minificação do HTML estático para produção.
- * Reduz espaços desnecessários, comentários e redundant attributes sem afetar semântica.
+ * Reduz espaços desnecessários, comentários e atributos redundantes sem afetar semântica.
  */
 function htmlMinifyPlugin(): Plugin {
   return {
@@ -75,7 +58,7 @@ function precompressionPlugin(): Plugin {
             } else if (entry.isFile()) {
               const ext = entry.name.toLowerCase();
               if (
-                /\.(html|css|js|svg|json|txt)$/.test(ext) &&
+                /\.(html|css|js|svg|json|txt|xml)$/.test(ext) &&
                 !ext.endsWith(".br") &&
                 !ext.endsWith(".gz")
               ) {
@@ -115,8 +98,11 @@ export default defineConfig(({ mode }) => {
   const isProd = mode === "production";
 
   return {
-    base: "./",
+    // base: "/" é necessário para rotas aninhadas (/en/, /blog/<slug>/)
+    // e para que /404.html servido pelo GitHub Pages resolva /assets/ e /uploads/.
+    base: "/",
     plugins: [
+      portfolioSsgPlugin(),
       tailwindcss(),
       isProd && htmlMinifyPlugin(),
       isProd && precompressionPlugin(),
@@ -130,7 +116,6 @@ export default defineConfig(({ mode }) => {
       chunkSizeWarningLimit: 1000,
       reportCompressedSize: true,
       rollupOptions: {
-        input: getHtmlInputs(),
         output: {
           entryFileNames: "assets/[name]-[hash].js",
           chunkFileNames: "assets/[name]-[hash].js",
