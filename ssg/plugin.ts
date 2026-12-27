@@ -85,17 +85,35 @@ export function portfolioSsgPlugin(): Plugin {
       return null;
     },
 
-    generateBundle() {
-      this.emitFile({
-        type: "asset",
-        fileName: "sitemap.xml",
-        source: buildSitemapXml(pagesList),
-      });
-      this.emitFile({
-        type: "asset",
-        fileName: "robots.txt",
-        source: buildRobotsTxt(),
-      });
+    generateBundle: {
+      order: "post",
+      handler(_options, bundle) {
+        this.emitFile({
+          type: "asset",
+          fileName: "sitemap.xml",
+          source: buildSitemapXml(pagesList),
+        });
+        this.emitFile({
+          type: "asset",
+          fileName: "robots.txt",
+          source: buildRobotsTxt(),
+        });
+
+        const cssAsset = Object.values(bundle).find(
+          (item) =>
+            item.type === "asset" &&
+            item.fileName.endsWith(".css") &&
+            !item.fileName.startsWith("admin/"),
+        );
+
+        if (cssAsset && cssAsset.type === "asset") {
+          this.emitFile({
+            type: "asset",
+            fileName: "admin/preview.css",
+            source: cssAsset.source,
+          });
+        }
+      },
     },
 
     configureServer(server) {
@@ -117,6 +135,12 @@ export function portfolioSsgPlugin(): Plugin {
           res.statusCode = 302;
           res.setHeader("Location", `/admin/${urlObj.search}`);
           res.end();
+          return;
+        }
+
+        if (pathname === "/admin/preview.css") {
+          req.url = "/src/style.css?direct";
+          next();
           return;
         }
 
