@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @source "../ssg";
+@source "../public/admin";
 
 @theme {
   /* Cores semânticas padrão — Mineral Architectural (Light) */
@@ -56,7 +57,8 @@
  * ------------------------------------------------------------------------- */
 
 :root,
-:root[data-theme="default"] {
+:root[data-theme="default"],
+[data-theme="default"] {
   color-scheme: light;
   --color-bg: #f4f4f0;
   --color-surface: #fafaf8;
@@ -70,7 +72,8 @@
   --color-on-accent: #fafaf8;
 }
 
-:root[data-theme="ink-wash"] {
+:root[data-theme="ink-wash"],
+[data-theme="ink-wash"] {
   color-scheme: light;
   --color-bg: #f4f4f4;
   --color-surface: #ffffff;
@@ -84,7 +87,8 @@
   --color-on-accent: #ffffff;
 }
 
-:root[data-theme="yacht-club"] {
+:root[data-theme="yacht-club"],
+[data-theme="yacht-club"] {
   color-scheme: light;
   --color-bg: #f2f0ef;
   --color-surface: #faf9f8;
@@ -98,7 +102,8 @@
   --color-on-accent: #faf9f8;
 }
 
-:root[data-theme="arctic-reflection"] {
+:root[data-theme="arctic-reflection"],
+[data-theme="arctic-reflection"] {
   color-scheme: light;
   --color-bg: #f4fcfb;
   --color-surface: #ffffff;
@@ -112,7 +117,8 @@
   --color-on-accent: #ffffff;
 }
 
-:root[data-theme="wraith"] {
+:root[data-theme="wraith"],
+[data-theme="wraith"] {
   color-scheme: light;
   --color-bg: #eceaeb;
   --color-surface: #f9f8f8;
@@ -126,7 +132,8 @@
   --color-on-accent: #f9f8f8;
 }
 
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+[data-theme="dark"] {
   color-scheme: dark;
   --color-bg: #111210;
   --color-surface: #191b18;
@@ -140,7 +147,8 @@
   --color-on-accent: #111210;
 }
 
-:root[data-theme="calcite-dark"] {
+:root[data-theme="calcite-dark"],
+[data-theme="calcite-dark"] {
   color-scheme: dark;
   --color-bg: #1a1d20;
   --color-surface: #23272b;
@@ -154,7 +162,8 @@
   --color-on-accent: #1a1d20;
 }
 
-:root[data-theme="inked-dark"] {
+:root[data-theme="inked-dark"],
+[data-theme="inked-dark"] {
   color-scheme: dark;
   --color-bg: #0c0d0d;
   --color-surface: #161717;
@@ -168,7 +177,8 @@
   --color-on-accent: #0c0d0d;
 }
 
-:root[data-theme="urban-nocturne"] {
+:root[data-theme="urban-nocturne"],
+[data-theme="urban-nocturne"] {
   color-scheme: dark;
   --color-bg: #141414;
   --color-surface: #1e1e1e;
@@ -1691,6 +1701,88 @@ html:not([data-theme-mode="dark"]) .pt-theme-icon-dark {
   .nav-post:hover {
     border-color: var(--color-border-strong);
     transform: translateY(-2px);
+  }
+
+  /* --- Preview do Decap CMS --- */
+  .cms-preview-root {
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: var(--leading-normal);
+    -webkit-font-smoothing: antialiased;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .cms-preview-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+
+  .cms-preview-toolbar-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-ink-muted);
+  }
+
+  .cms-preview-theme-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cms-preview-theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+    color: var(--color-ink-muted);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.2;
+    cursor: pointer;
+    transition:
+      border-color 140ms ease,
+      color 140ms ease,
+      background-color 140ms ease;
+  }
+
+  .cms-preview-theme-btn:hover {
+    border-color: var(--color-border-strong);
+    color: var(--color-ink);
+  }
+
+  .cms-preview-theme-btn[aria-pressed="true"] {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent-soft);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .cms-preview-swatch {
+    width: 9px;
+    height: 9px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border-strong);
+    flex-shrink: 0;
   }
 }
 

@@ -136,6 +136,7 @@ A seleção é persistida em `localStorage` (`pt-theme`). Sem escolha salva, o s
    ```
    ````
 6. Para editar textos da Home, especificações, bio e links sociais, abra **Configurações do Site** (`content/site/pt.json` e `content/site/en.json`).
+7. O preview ao vivo do painel ([public/admin/preview.js](./public/admin/preview.js)) reutiliza diretamente o CSS compilado do site (`/admin/preview.css` — servido ao vivo de `src/style.css` no `pnpm dev` e emitido do bundle em `dist/admin/preview.css` no `pnpm build`), com uma barra no topo para alternar entre as **9 paletas oficiais** enquanto edita.
 
 ### Publicação e OAuth proxy em produção (GitHub Pages)
 
