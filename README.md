@@ -138,22 +138,14 @@ A seleção é persistida em `localStorage` (`pt-theme`). Sem escolha salva, o s
 6. Para editar textos da Home, especificações, bio e links sociais, abra **Configurações do Site** (`content/site/pt.json` e `content/site/en.json`).
 7. O preview ao vivo do painel ([public/admin/preview.js](./public/admin/preview.js)) reutiliza diretamente o CSS compilado do site (`/admin/preview.css` — servido ao vivo de `src/style.css` no `pnpm dev` e emitido do bundle em `dist/admin/preview.css` no `pnpm build`), com uma barra no topo para alternar entre as **9 paletas oficiais** enquanto edita.
 
-### Publicação e OAuth proxy em produção (GitHub Pages)
+### Publicação e autenticação em produção (DecapBridge + GitHub Pages)
 
-O GitHub Pages é estático e não realiza a troca do token OAuth do GitHub sozinho. Para autenticar em produção em `https://m1caell.github.io/admin/`:
+O GitHub Pages é estático e não realiza autenticação OAuth diretamente. Em produção (`https://m1caell.github.io/admin/`), o painel utiliza **DecapBridge** (`git-gateway` + `auth_type: pkce`), configurado em [public/admin/config.yml](./public/admin/config.yml):
 
-1. Crie um **OAuth App** no GitHub (`Settings → Developer settings → OAuth Apps`) apontando o *Authorization callback URL* para o seu proxy (ex.: `https://oauth.seu-dominio.workers.dev/callback`).
-2. Implante um proxy OAuth compatível com Decap CMS em **Cloudflare Workers** ou **Vercel** (armazenando `GITHUB_CLIENT_ID` e `GITHUB_CLIENT_SECRET` como variáveis secretas).
-3. Em [public/admin/config.yml](./public/admin/config.yml), descomente e preencha:
-   ```yaml
-   backend:
-     name: github
-     repo: m1caell/m1caell.github.io
-     branch: master
-     base_url: https://oauth.seu-dominio.workers.dev
-     auth_endpoint: auth
-   ```
-4. Ao publicar conteúdo pelo painel em produção, o Decap CMS faz commit na branch `master`, acionando automaticamente o deploy do GitHub Pages via [.github/workflows/deploy.yml](./.github/workflows/deploy.yml).
+1. No painel do DecapBridge, confirme que o repositório conectado é `m1caell/m1caell.github.io` e que a branch alvo é **`master`** (branch padrão que dispara o deploy automático).
+2. A página [public/admin/index.html](./public/admin/index.html) carrega `decap-cms@^3.9.0` (compatível com o fluxo PKCE do DecapBridge, que exige `>= 3.8.3`).
+3. O bloco `auth` mapeia os claims PKCE (`email`, `first_name`, `last_name`, `avatar_url`), e `commit_messages` identifica o autor de cada alteração via DecapBridge.
+4. Ao publicar conteúdo pelo painel em produção, o DecapBridge faz commit na branch `master`, acionando automaticamente o deploy do GitHub Pages via [.github/workflows/deploy.yml](./.github/workflows/deploy.yml).
 
 ---
 

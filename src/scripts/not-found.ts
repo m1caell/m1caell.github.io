@@ -119,6 +119,10 @@ function applyNotFoundLocale(locale: Locale): void {
   setText('[data-i18n-404="footerNote"]', dict.footer.note);
   setText('[data-i18n-404="footerEmail"]', dict.footer.email);
 
+  const backToTopBtn =
+    document.querySelector<HTMLButtonElement>("[data-back-to-top]");
+  backToTopBtn?.setAttribute("aria-label", dict.footer.backToTop);
+
   setHref("[data-nav-home]", homeHref);
   setHref("[data-nav-projects]", projectsHref);
   setHref("[data-nav-blog]", blogHref);
