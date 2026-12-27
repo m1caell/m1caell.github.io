@@ -1,0 +1,245 @@
+locale: "pt"
+local_backend: true
+
+# Use DecapBridge PKCE auth (required)
+backend:
+  name: git-gateway
+  repo: m1caell/m1caell.github.io
+  branch: master
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/cd53782c-dcf7-4dec-be9f-97777bc50bf4/pkce
+  auth_token_endpoint: /sites/cd53782c-dcf7-4dec-be9f-97777bc50bf4/token
+  gateway_url: https://gateway.decapbridge.com
+
+  # See who did what (optional)
+  commit_messages:
+    create: "Create {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge"
+    update: "Update {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge"
+    delete: "Delete {{collection}} “{{slug}}” - {{author-name}} <{{author-login}}> via DecapBridge"
+    uploadMedia: "Upload “{{path}}” - {{author-name}} <{{author-login}}> via DecapBridge"
+    deleteMedia: "Delete “{{path}}” - {{author-name}} <{{author-login}}> via DecapBridge"
+    openAuthoring: "Message {{message}} - {{author-name}} <{{author-login}}> via DecapBridge"
+
+# Enable PKCE fields (optional, recommended)
+auth:
+  email_claim: email
+  first_name_claim: first_name
+  last_name_claim: last_name
+  avatar_url_claim: avatar_url
+
+# Better Decap + Bridge logo (optional)
+logo_url: https://decapbridge.com/decapcms-with-bridge.svg
+
+# Add site links in Decap CMS (optional)
+site_url: https://m1caell.github.io
+
+media_folder: "public/uploads"
+public_folder: "/uploads"
+
+i18n:
+  structure: multiple_folders
+  locales: [pt, en]
+  default_locale: pt
+
+collections:
+  - name: "blog"
+    label: "Blog"
+    label_singular: "Artigo"
+    folder: "content/blog"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    i18n: true
+    summary: "{{title}} — {{category}} ({{date}})"
+    sortable_fields: ["date", "title", "category"]
+    fields:
+      - { label: "Título", name: "title", widget: "string", i18n: true }
+      - { label: "Slug", name: "slug", widget: "string", i18n: "duplicate" }
+      - { label: "Resumo", name: "excerpt", widget: "text", i18n: true }
+      - { label: "Categoria", name: "category", widget: "string", i18n: true }
+      - { label: "Série", name: "series", widget: "string", i18n: true }
+      - {
+          label: "Data de publicação",
+          name: "date",
+          widget: "date",
+          format: "YYYY-MM-DD",
+          date_format: "YYYY-MM-DD",
+          time_format: false,
+          i18n: "duplicate",
+        }
+      - {
+          label: "Atualizado em",
+          name: "updatedAt",
+          widget: "date",
+          format: "YYYY-MM-DD",
+          date_format: "YYYY-MM-DD",
+          time_format: false,
+          required: false,
+          i18n: "duplicate",
+        }
+      - {
+          label: "Tempo de leitura (min)",
+          name: "readTime",
+          widget: "number",
+          value_type: "int",
+          min: 1,
+          i18n: "duplicate",
+        }
+      - {
+          label: "Destaque na Home",
+          name: "featured",
+          widget: "boolean",
+          default: false,
+          i18n: "duplicate",
+        }
+      - {
+          label: "Cargo do autor",
+          name: "authorRole",
+          widget: "string",
+          i18n: true,
+        }
+      - { label: "Contexto", name: "context", widget: "string", i18n: true }
+      - {
+          label: "Stack principal",
+          name: "stackSummary",
+          widget: "string",
+          i18n: true,
+        }
+      - {
+          label: "Tags",
+          name: "tags",
+          widget: "list",
+          field: { label: "Tag", name: "tag", widget: "string" },
+          i18n: true,
+        }
+      - {
+          label: "Rascunho",
+          name: "draft",
+          widget: "boolean",
+          default: false,
+          i18n: "duplicate",
+        }
+      - { label: "Conteúdo", name: "body", widget: "markdown", i18n: true }
+
+  - name: "projects"
+    label: "Projetos"
+    label_singular: "Projeto"
+    folder: "content/projects"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    i18n: true
+    summary: "{{client}} — {{title}} ({{period}})"
+    sortable_fields: ["order", "client", "title"]
+    fields:
+      - { label: "Título", name: "title", widget: "string", i18n: true }
+      - { label: "Slug", name: "slug", widget: "string", i18n: "duplicate" }
+      - {
+          label: "Cliente",
+          name: "client",
+          widget: "string",
+          i18n: "duplicate",
+        }
+      - { label: "Período", name: "period", widget: "string", i18n: true }
+      - { label: "Cargo / Papel", name: "role", widget: "string", i18n: true }
+      - {
+          label: "Ordem",
+          name: "order",
+          widget: "number",
+          value_type: "int",
+          default: 10,
+          i18n: "duplicate",
+        }
+      - {
+          label: "Destaque na Home",
+          name: "featured",
+          widget: "boolean",
+          default: false,
+          i18n: "duplicate",
+        }
+      - { label: "Resumo", name: "summary", widget: "text", i18n: true }
+      - {
+          label: "Destaque técnico / impacto",
+          name: "highlight",
+          widget: "text",
+          i18n: true,
+        }
+      - {
+          label: "Tags",
+          name: "tags",
+          widget: "list",
+          field: { label: "Tag", name: "tag", widget: "string" },
+          i18n: true,
+        }
+      - {
+          label: "Detalhamento do case",
+          name: "body",
+          widget: "markdown",
+          i18n: true,
+        }
+
+  - name: "site"
+    label: "Configurações do Site"
+    i18n: false
+    files:
+      - label: "Português (pt-BR)"
+        name: "site-pt"
+        file: "content/site/pt.json"
+        fields: &site_fields
+          - { label: "Título SEO", name: "title", widget: "string" }
+          - { label: "Descrição SEO", name: "description", widget: "text" }
+          - { label: "Nome", name: "name", widget: "string" }
+          - { label: "Handle", name: "handle", widget: "string" }
+          - {
+              label: "Status / Localização",
+              name: "locationBadge",
+              widget: "string",
+            }
+          - {
+              label: "Subtítulo (início)",
+              name: "heroLeadPrefix",
+              widget: "string",
+            }
+          - {
+              label: "Subtítulo (ênfase serif)",
+              name: "heroLeadEmphasis",
+              widget: "string",
+            }
+          - {
+              label: "Subtítulo (final)",
+              name: "heroLeadSuffix",
+              widget: "string",
+            }
+          - { label: "Bio curta (Hero)", name: "heroBio", widget: "text" }
+          - {
+              label: "Bio do autor (Artigos)",
+              name: "authorBio",
+              widget: "text",
+            }
+          - { label: "Foto de retrato", name: "portrait", widget: "image" }
+          - label: "Especificações (3 colunas)"
+            name: "specs"
+            widget: "list"
+            fields:
+              - { label: "Rótulo", name: "label", widget: "string" }
+              - { label: "Valor", name: "value", widget: "string" }
+          - {
+              label: "Clientes corporativos",
+              name: "corporateClients",
+              widget: "string",
+            }
+          - label: "Links sociais"
+            name: "social"
+            widget: "object"
+            fields:
+              - { label: "GitHub", name: "github", widget: "string" }
+              - { label: "LinkedIn", name: "linkedin", widget: "string" }
+              - { label: "CodePen", name: "codepen", widget: "string" }
+              - { label: "E-mail", name: "email", widget: "string" }
+      - label: "English (en)"
+        name: "site-en"
+        file: "content/site/en.json"
+        fields: *site_fields
