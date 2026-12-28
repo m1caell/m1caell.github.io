@@ -1,6 +1,6 @@
 # m1caell.github.io
 
-Portfólio pessoal de **Pablo Trindade (`m1caell`)**, engenheiro de software sênior e líder de engenharia, hospedado no GitHub Pages em [m1caell.github.io](https://m1caell.github.io).
+Portfólio pessoal de **Pablo Trindade (`m1caell`)**, engenheiro de software sênior e líder de engenharia, hospedado no GitHub Pages em [pablotrindade.dev](https://pablotrindade.dev).
 
 A nova versão segue fielmente o styleguide e as telas do canvas Doop ([`rn4PdR_3qj`](https://doop.design/c/rn4PdR_3qj)), com suporte bilíngue (**Português `pt-BR`** e **Inglês `en`**), **seletor das 9 paletas oficiais do canvas (5 claras e 4 escuras)** e **Decap CMS** integrado em build-time (SSG) com Vite 8.
 
@@ -9,7 +9,7 @@ A nova versão segue fielmente o styleguide e as telas do canvas Doop ([`rn4PdR_
 ## Arquitetura e stack
 
 - **SSG estático em build-time com Vite 8**: [ssg/plugin.ts](./ssg/plugin.ts) lê todo conteúdo bilíngue de `content/` (`site`, `projects`, `blog`) e gera HTML5 estático real nos dois idiomas em `dist/`, além de `sitemap.xml` (com `hreflang`), `robots.txt` e pré-compressão `.br` (Brotli) e `.gz` (Gzip) para arquivos > 512 bytes.
-- **`base: "/"` em [vite.config.ts](./vite.config.ts)**: necessário para o domínio raiz `https://m1caell.github.io`, garantindo resolução correta de `/assets/`, `/uploads/` e `/favicon.svg` em rotas aninhadas (`/en/`, `/blog/<slug>/`) e na página `/404.html` servida pelo GitHub Pages.
+- **`base: "/"` em [vite.config.ts](./vite.config.ts)**: necessário para o domínio raiz `https://pablotrindade.dev`, garantindo resolução correta de `/assets/`, `/uploads/` e `/favicon.svg` em rotas aninhadas (`/en/`, `/blog/<slug>/`) e na página `/404.html` servida pelo GitHub Pages.
 - **Tailwind CSS v4 (CSS-first)**: integrado via `@tailwindcss/vite`, com design tokens em `@theme` e as 9 paletas em `:root[data-theme="..."]` dentro de [src/style.css](./src/style.css). Não utiliza `tailwind.config.js` / `tailwind.config.ts`.
 - **Progressive Enhancement em TypeScript 7**: scripts enxutos e tipados em [src/scripts/](./src/scripts/) (seletor de 9 temas, menu mobile, preferência de idioma, progresso de leitura, sumário ativo, cópia de link, filtro de categorias do blog e adaptação progressiva do `404.html`). Sem frameworks SPA.
 - **Acessibilidade (WCAG AA+)**: skip-link, landmarks semânticos, alvos `>= 44×44 px`, `:focus-visible` nítido com `--color-accent`, hover primário do botão com `--color-on-accent` sobre `--color-accent`, `prefers-reduced-motion` e script inline anti-FOUC.
@@ -140,7 +140,7 @@ A seleção é persistida em `localStorage` (`pt-theme`). Sem escolha salva, o s
 
 ### Publicação e autenticação em produção (DecapBridge + GitHub Pages)
 
-O GitHub Pages é estático e não realiza autenticação OAuth diretamente. Em produção (`https://m1caell.github.io/admin/`), o painel utiliza **DecapBridge** (`git-gateway` + `auth_type: pkce`), configurado em [public/admin/config.yml](./public/admin/config.yml):
+O GitHub Pages é estático e não realiza autenticação OAuth diretamente. Em produção (`https://pablotrindade.dev/admin/`), o painel utiliza **DecapBridge** (`git-gateway` + `auth_type: pkce`), configurado em [public/admin/config.yml](./public/admin/config.yml):
 
 1. No painel do DecapBridge, confirme que o repositório conectado é `m1caell/m1caell.github.io` e que a branch alvo é **`master`** (branch padrão que dispara o deploy automático).
 2. A página [public/admin/index.html](./public/admin/index.html) carrega `decap-cms@^3.9.0` (compatível com o fluxo PKCE do DecapBridge, que exige `>= 3.8.3`).
