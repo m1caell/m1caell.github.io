@@ -12,6 +12,9 @@ function bootstrap(): void {
   initArticleFeatures();
   initNotFoundPage();
   initMotion();
+  void import("./scripts/firebase.ts")
+    .then(({ initFirebase }) => initFirebase())
+    .catch(() => {});
 }
 
 if (document.readyState === "loading") {
