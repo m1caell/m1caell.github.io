@@ -35,8 +35,13 @@ function saveTheme(slug: ThemeSlug): void {
 
 function applyTheme(slug: ThemeSlug): void {
   const root = document.documentElement;
-  root.dataset.theme = slug;
-  root.dataset.themeMode = getThemeMode(slug);
+  if (root.dataset.theme !== slug) {
+    root.dataset.theme = slug;
+  }
+  const mode = getThemeMode(slug);
+  if (root.dataset.themeMode !== mode) {
+    root.dataset.themeMode = mode;
+  }
 
   const popover = document.querySelector<HTMLElement>("[data-theme-popover]");
   const activeWord = popover?.dataset.activeWord ?? "Ativa";
@@ -47,15 +52,23 @@ function applyTheme(slug: ThemeSlug): void {
   for (const option of options) {
     const optionSlug = option.dataset.themeOption ?? "";
     const isActive = optionSlug === slug;
-    option.setAttribute("aria-pressed", isActive ? "true" : "false");
+    const nextPressed = isActive ? "true" : "false";
+    if (option.getAttribute("aria-pressed") !== nextPressed) {
+      option.setAttribute("aria-pressed", nextPressed);
+    }
     if (isActive) {
-      option.setAttribute("aria-current", "true");
-    } else {
+      if (option.getAttribute("aria-current") !== "true") {
+        option.setAttribute("aria-current", "true");
+      }
+    } else if (option.hasAttribute("aria-current")) {
       option.removeAttribute("aria-current");
     }
     const note = option.querySelector<HTMLElement>("[data-theme-active-note]");
     if (note) {
-      note.textContent = isActive ? ` (${activeWord})` : "";
+      const nextNote = isActive ? ` (${activeWord})` : "";
+      if (note.textContent !== nextNote) {
+        note.textContent = nextNote;
+      }
     }
   }
 }
