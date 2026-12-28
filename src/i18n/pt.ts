@@ -50,10 +50,10 @@ export const pt: UiDictionary = {
   projectsPage: {
     title: "Projetos & Trajetória — Pablo Trindade",
     description:
-      "Cases arquiteturais, experiências corporativas e formação de Pablo Trindade na CWI Software, Riachuelo, Unimed e Vivo.",
+      "Cases arquiteturais, experiências corporativas e formação de Pablo Trindade na CWI Software (Riachuelo, Unimed, Vivo, Coca-Cola, Canal Off, Arezzo) e base em TI e infraestrutura.",
     eyebrow: "01 / PROJETOS & EXPERIÊNCIAS",
     heading: "Arquiteturas e entregas em destaque",
-    lead: "Trajetória técnica desde 2018 projetando plataformas multiplataforma, sistemas distribuídos e produtos corporativos em escala nacional.",
+    lead: "Trajetória completa em tecnologia desde 2012 — das raízes em infraestrutura, redes e liderança de TI à engenharia de software desde 2018 em plataformas multiplataforma, sistemas distribuídos e produtos corporativos em escala nacional.",
     backHome: "Voltar para a home",
     featuredBadge: "Destaque",
     caseDetailsLabel: "Detalhamento técnico",
@@ -61,19 +61,29 @@ export const pt: UiDictionary = {
     educationTitle: "Base acadêmica e especializações",
     educationItems: [
       {
-        period: "Pós-graduação",
+        period: "Pós-graduação · 2026 — 2027",
         institution: "UNIPDS",
-        title: "IA Aplicada",
+        title: "Engenharia em IA Aplicada",
       },
       {
-        period: "Especialização",
+        period: "Bootcamp · 2024 — 2025",
+        institution: "Zero To Mastery Academy",
+        title: "Ethical Hacking Bootcamp",
+      },
+      {
+        period: "Especialização · 2024 — 2025",
         institution: "FIAP",
-        title: "Dev Leadership",
+        title: "Dev Leadership — Tech and Leadership",
       },
       {
-        period: "Graduação",
-        institution: "ADS",
+        period: "Graduação · 2017 — 2021",
+        institution: "IFRS — Campus Feliz",
         title: "Análise e Desenvolvimento de Sistemas",
+      },
+      {
+        period: "Curso Técnico · 2013 — 2015",
+        institution: "Fundação Escola Técnica Liberato",
+        title: "Técnico em Informática",
       },
     ],
     clientsHeading: "Clientes e ecossistemas atendidos",

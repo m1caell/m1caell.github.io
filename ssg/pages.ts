@@ -280,7 +280,7 @@ function buildProjectsPage(data: PortfolioLocaleData): GeneratedPage {
       homeHref,
       dict.projectsPage.backHome,
     ),
-    `<div class="mt-6 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-3" data-reveal-stagger="80">${educationHtml}</div>`,
+    `<div class="mt-6 grid grid-cols-1 gap-5 md:mt-8 md:grid-cols-2 lg:grid-cols-3" data-reveal-stagger="80">${educationHtml}</div>`,
     `<p class="mt-8 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-muted)] px-5 py-4 font-mono text-xs leading-[1.6] text-[var(--color-ink-muted)]" data-reveal="fade">`,
     `${escapeHtml(dict.projectsPage.clientsHeading)}: <span class="text-[var(--color-ink)]">${escapeHtml(site.corporateClients)}</span>`,
     `</p>`,

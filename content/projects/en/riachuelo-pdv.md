@@ -2,22 +2,22 @@
 title: "Cross-Platform POS Modernization"
 slug: "riachuelo-pdv"
 client: "Riachuelo · CWI"
-period: "2024 — Present"
+period: "Jan 2024 — Present"
 role: "Senior Software Engineer"
 order: 1
 featured: true
-summary: "Strategic role bridging engineering and business in the architecture of the retailer's next-generation Point of Sale."
-highlight: "Electron desktop and React Native + Expo mobile app optimized for dedicated in-store hardware at national scale."
+summary: "Strategic bridge between engineering and business teams to architect and build the retailer's renewed Point of Sale (POS) system."
+highlight: "Tailored applications optimized for specific retail hardware: a high-performance Electron desktop solution and a React Native + Expo mobile app deployed nationwide."
 tags:
   - "Electron"
   - "React Native"
   - "Expo"
+  - "Cross-Platform"
   - "Architecture"
 ---
 
-Leading engineering decisions for the nationwide Point of Sale (POS) modernization, aligning software architecture with real retail floor constraints.
+Strategic contribution to the retailer's Point of Sale (POS) modernization, bridging engineering and business teams to deliver a renewed platform at nationwide scale.
 
-- Core cart, pricing, discount, and fiscal validation rules isolated in pure, testable TypeScript packages.
-- **Electron** desktop shell tailored for keyboard-first checkout speed and dedicated store peripherals.
-- **React Native + Expo** mobile application enabling floor associates with touch- and camera-first workflows.
-- Incremental pilot store rollouts backed by structured per-terminal telemetry and memory budgeting.
+- **Point of Sale (POS) Modernization**: acted as a key strategic bridge between engineering and business teams to architect and build a renewed version of the POS system.
+- **Cross-Platform Custom Development**: engineered tailored applications optimized for specific retail hardware, building a high-performance desktop solution using **Electron** and a mobile app with **React Native + Expo**, both deployed nationwide.
+- **Strategic & Technical Alignment**: translated complex operational and business requirements into robust technical solutions aligned with company objectives.
