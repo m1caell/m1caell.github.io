@@ -37,6 +37,7 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.4",
+    "firebase": "^13.5.1",
     "tailwindcss": "^4.3.4"
   }
 }
