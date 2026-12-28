@@ -1,23 +1,26 @@
 ---
-title: "Sistemas Corporativos & Esteira Cloud"
+title: "Sistemas Corporativos Full Stack & Esteira Cloud"
 slug: "riachuelo-cloud"
 client: "Riachuelo · CWI"
-period: "2021"
-role: "Engenheiro Full Stack"
+period: "Jan 2021 — Jul 2021"
+role: "Desenvolvedor Full Stack"
 order: 3
 featured: true
-summary: "Engenharia ponta a ponta no ciclo de desenvolvimento, análise de requisitos e manutenção de aplicações corporativas críticas."
-highlight: "Front-end e back-end com Angular, Java/Spring Boot e PostgreSQL, além de entregas contínuas em AWS, Docker, Jenkins e SonarQube."
+summary: "Atuação ponta a ponta no ciclo de desenvolvimento, levantamento de requisitos, planejamento e evolução de aplicações corporativas em equipe estabelecida."
+highlight: "Engenharia multidisciplinar com Angular, TypeScript, Java, Spring Boot e PostgreSQL, apoiada por AWS, Docker, Jenkins, SonarQube, Kanban e JIRA."
 tags:
+  - "Angular"
+  - "TypeScript"
   - "Java"
   - "Spring Boot"
-  - "Angular"
+  - "PostgreSQL"
   - "AWS"
   - "Docker"
 ---
 
-Atuação full stack no ciclo completo de sistemas corporativos críticos, unindo entrega de interface, APIs transacionais e automação de infraestrutura.
+Integração rápida e colaboração ativa em uma equipe já estabelecida, atuando de ponta a ponta no ciclo de desenvolvimento de soluções corporativas.
 
-- Desenvolvimento de interfaces com **Angular** e serviços back-end em **Java / Spring Boot** persistidos em **PostgreSQL**.
-- Análise técnica de requisitos, modelagem de contratos e evolução segura de serviços em produção.
-- Operação de esteiras contínuas de entrega e qualidade com **AWS**, **Docker**, **Jenkins** e **SonarQube**.
+- **Desenvolvimento Full Stack e Análise**: participação direta no ciclo de desenvolvimento, levantamento de requisitos e planejamento de software.
+- **Engenharia de Software Multidisciplinar**: construção e manutenção de soluções robustas no front-end e back-end utilizando **Angular**, **TypeScript**, **Java**, **Spring Boot** e bancos de dados relacionais (**PostgreSQL**).
+- **Cultura DevOps e Qualidade de Código**: apoio na infraestrutura e entrega contínua com **AWS**, **Docker** e **Jenkins**, além de garantia de qualidade com análises via **SonarQube**.
+- **Metodologias Ágeis**: gestão de fluxo de trabalho em ambiente dinâmico e multifacetado utilizando **Kanban** e gestão de demandas via **JIRA**.
