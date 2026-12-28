@@ -135,7 +135,7 @@ export const pt: UiDictionary = {
     description:
       "A página solicitada não existe ou mudou de endereço. Volte para a home ou navegue pelas rotas principais do portfólio.",
     eyebrow: "ERRO 404 / ROTA NÃO ENCONTRADA",
-    pill: "HTTP 404 · m1caell.github.io",
+    pill: "HTTP 404 · pablotrindade.dev",
     heading: "Esta página não existe ou mudou de endereço.",
     body: "O link acessado pode estar desatualizado após a reconstrução do portfólio ou conter um erro de digitação. Retorne ao início ou siga diretamente para uma das rotas principais abaixo.",
     ctaHome: "Voltar para a home",
@@ -146,7 +146,7 @@ export const pt: UiDictionary = {
     diagStatusLabel: "Status",
     diagStatusValue: "404 — Recurso inexistente",
     diagOriginLabel: "Origem",
-    diagOriginValue: "m1caell.github.io · MPA estática",
+    diagOriginValue: "pablotrindade.dev · MPA estática",
     diagActionsLabel: "Ações",
     diagActionsValue: "Retornar à raiz ou escolher rota",
     diagReportPrompt: "Encontrou um link quebrado?",

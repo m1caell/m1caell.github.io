@@ -135,7 +135,7 @@ export const en: UiDictionary = {
     description:
       "The requested page does not exist or has moved. Return home or navigate to one of the main portfolio routes.",
     eyebrow: "ERROR 404 / ROUTE NOT FOUND",
-    pill: "HTTP 404 · m1caell.github.io",
+    pill: "HTTP 404 · pablotrindade.dev",
     heading: "This page does not exist or has moved.",
     body: "The link you followed may be outdated after the portfolio rebuild or contain a typo. Head back home or jump straight to one of the main routes below.",
     ctaHome: "Back to home",
@@ -146,7 +146,7 @@ export const en: UiDictionary = {
     diagStatusLabel: "Status",
     diagStatusValue: "404 — Resource not found",
     diagOriginLabel: "Origin",
-    diagOriginValue: "m1caell.github.io · Static MPA",
+    diagOriginValue: "pablotrindade.dev · Static MPA",
     diagActionsLabel: "Actions",
     diagActionsValue: "Return to root or pick a route",
     diagReportPrompt: "Found a broken link?",

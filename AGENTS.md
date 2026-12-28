@@ -4,7 +4,7 @@ Instruções principais para agentes de IA que atuam neste repositório (**m1cae
 
 ## Proposta do projeto
 
-Portfólio pessoal de **Pablo Trindade (`m1caell`)**, desenvolvedor front-end, hospedado no GitHub Pages (`https://m1caell.github.io`), atualmente em fase de reconstrução sobre a versão `v0.1.0`.
+Portfólio pessoal de **Pablo Trindade (`m1caell`)**, desenvolvedor front-end, hospedado no GitHub Pages (`https://pablotrindade.dev`), atualmente em fase de reconstrução sobre a versão `v0.1.0`.
 
 ## Arquitetura e stack
 
