@@ -50,10 +50,10 @@ export const en: UiDictionary = {
   projectsPage: {
     title: "Projects & Track Record — Pablo Trindade",
     description:
-      "Architectural case studies, enterprise engagements, and education of Pablo Trindade across CWI Software, Riachuelo, Unimed, and Vivo.",
+      "Architectural case studies, enterprise engagements, and education of Pablo Trindade at CWI Software (Riachuelo, Unimed, Vivo, Coca-Cola, Canal Off, Arezzo) and IT/infrastructure roots.",
     eyebrow: "01 / PROJECTS & EXPERIENCE",
     heading: "Featured architectures and deliveries",
-    lead: "Engineering track record since 2018 designing cross-platform software, distributed systems, and enterprise products at national scale.",
+    lead: "Full technology track record since 2012 — from roots in infrastructure, networking, and IT leadership to software engineering since 2018 across cross-platform software, distributed systems, and enterprise products at national scale.",
     backHome: "Back to home",
     featuredBadge: "Featured",
     caseDetailsLabel: "Technical breakdown",
@@ -61,19 +61,29 @@ export const en: UiDictionary = {
     educationTitle: "Academic foundation and specializations",
     educationItems: [
       {
-        period: "Postgraduate",
+        period: "Postgraduate · 2026 — 2027",
         institution: "UNIPDS",
-        title: "Applied AI",
+        title: "Applied AI Engineering",
       },
       {
-        period: "Specialization",
+        period: "Bootcamp · 2024 — 2025",
+        institution: "Zero To Mastery Academy",
+        title: "Ethical Hacking Bootcamp",
+      },
+      {
+        period: "Specialization · 2024 — 2025",
         institution: "FIAP",
-        title: "Dev Leadership",
+        title: "Dev Leadership — Tech and Leadership",
       },
       {
-        period: "Degree",
-        institution: "ADS",
+        period: "Degree · 2017 — 2021",
+        institution: "IFRS — Campus Feliz",
         title: "Systems Analysis and Development",
+      },
+      {
+        period: "Technical Course · 2013 — 2015",
+        institution: "Fundação Escola Técnica Liberato",
+        title: "Information Technology",
       },
     ],
     clientsHeading: "Clients and ecosystems served",
