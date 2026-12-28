@@ -12,7 +12,7 @@ import {
 import { escapeHtml } from "./markdown.ts";
 import type { BlogEntry, ProjectEntry, SiteContent } from "./types.ts";
 
-export const SITE_ORIGIN = "https://m1caell.github.io";
+export const SITE_ORIGIN = "https://pablotrindade.dev";
 
 const ARROW_RIGHT_SVG = `<svg class="pt-btn-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>`;
 
