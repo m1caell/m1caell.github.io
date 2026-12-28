@@ -140,45 +140,62 @@ function initScrollReveal(): {
     { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
   );
 
-  const viewportCutoff = window.innerHeight * 0.96;
-  const initialBatchCounts = new Map<HTMLElement, number>();
+  let cancelled = false;
+  let rafId: number | null = window.requestAnimationFrame(() => {
+    rafId = null;
+    if (cancelled) return;
 
-  for (const el of elements) {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < viewportCutoff && rect.bottom > 0) {
-      const explicitDelayRaw = el.dataset.revealDelay;
-      if (explicitDelayRaw !== undefined) {
-        const explicitDelay = Number.parseInt(explicitDelayRaw, 10);
-        const delay =
-          Number.isFinite(explicitDelay) && explicitDelay > 0
-            ? explicitDelay
-            : 0;
-        window.requestAnimationFrame(() => triggerReveal(el, delay));
-      } else {
-        const { container, step } = getStaggerStep(el);
-        if (container) {
-          const idx = initialBatchCounts.get(container) ?? 0;
-          initialBatchCounts.set(container, idx + 1);
-          const delay = Math.min(idx * step, MAX_STAGGER_DELAY_MS);
-          window.requestAnimationFrame(() => triggerReveal(el, delay));
+    const viewportCutoff = window.innerHeight * 0.96;
+    const rects = elements.map((el) => el.getBoundingClientRect());
+    const initialBatchCounts = new Map<HTMLElement, number>();
+
+    for (let i = 0; i < elements.length; i += 1) {
+      const el = elements[i];
+      const rect = rects[i];
+      if (!el || !rect) continue;
+
+      if (rect.top < viewportCutoff && rect.bottom > 0) {
+        const explicitDelayRaw = el.dataset.revealDelay;
+        if (explicitDelayRaw !== undefined) {
+          const explicitDelay = Number.parseInt(explicitDelayRaw, 10);
+          const delay =
+            Number.isFinite(explicitDelay) && explicitDelay > 0
+              ? explicitDelay
+              : 0;
+          triggerReveal(el, delay);
         } else {
-          window.requestAnimationFrame(() => triggerReveal(el, 0));
+          const { container, step } = getStaggerStep(el);
+          if (container) {
+            const idx = initialBatchCounts.get(container) ?? 0;
+            initialBatchCounts.set(container, idx + 1);
+            const delay = Math.min(idx * step, MAX_STAGGER_DELAY_MS);
+            triggerReveal(el, delay);
+          } else {
+            triggerReveal(el, 0);
+          }
         }
+        continue;
       }
-      continue;
-    }
 
-    if (rect.bottom <= 0) {
-      el.dataset.revealed = "true";
-      el.dataset.revealDone = "true";
-      continue;
-    }
+      if (rect.bottom <= 0) {
+        el.dataset.revealed = "true";
+        el.dataset.revealDone = "true";
+        continue;
+      }
 
-    observer.observe(el);
-  }
+      observer.observe(el);
+    }
+  });
 
   return {
-    disconnect: () => observer.disconnect(),
+    disconnect: () => {
+      cancelled = true;
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      observer.disconnect();
+    },
     elements,
   };
 }
@@ -232,6 +249,11 @@ function initScrollEffects(): {
     const vh = window.innerHeight;
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
     const ratio = Math.max(0, Math.min(1, scrollY / maxScroll));
+    const shouldUpdateParallax =
+      parallaxElements.length > 0 && !prefersReducedMotion();
+    const parallaxRects = shouldUpdateParallax
+      ? parallaxElements.map((el) => el.getBoundingClientRect())
+      : null;
 
     if (progressWrapper && progressBar) {
       progressWrapper.dataset.visible =
@@ -252,10 +274,11 @@ function initScrollEffects(): {
       }
     }
 
-    if (parallaxElements.length > 0 && !prefersReducedMotion()) {
-      for (const el of parallaxElements) {
-        const rect = el.getBoundingClientRect();
-        if (rect.bottom <= 0 || rect.top >= vh) continue;
+    if (parallaxRects) {
+      for (let i = 0; i < parallaxElements.length; i += 1) {
+        const el = parallaxElements[i];
+        const rect = parallaxRects[i];
+        if (!el || !rect || rect.bottom <= 0 || rect.top >= vh) continue;
 
         const amplitudeRaw = Number.parseFloat(
           el.dataset.scrollParallax ?? "14",
@@ -281,7 +304,7 @@ function initScrollEffects(): {
   window.addEventListener("scroll", requestTick, { passive: true });
   window.addEventListener("resize", requestTick, { passive: true });
 
-  update();
+  requestTick();
 
   return { parallaxElements };
 }

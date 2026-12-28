@@ -40,7 +40,14 @@ export interface HeadOptions {
   readonly ogType?: "website" | "article";
   readonly noindex?: boolean;
   readonly publishedTime?: string;
+  readonly preloadImage?: {
+    readonly href: string;
+    readonly type?: string;
+  };
 }
+
+const GOOGLE_FONTS_URL =
+  "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap";
 
 const ANTI_FOUC_SCRIPT = `(function(){var d=["dark","calcite-dark","inked-dark","urban-nocturne"];var v=["default","ink-wash","yacht-club","arctic-reflection","wraith"].concat(d);var t=null;try{t=localStorage.getItem("${THEME_STORAGE_KEY}");}catch(e){}if(!t||v.indexOf(t)===-1){t=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default";}var r=document.documentElement;r.dataset.theme=t;r.dataset.themeMode=d.indexOf(t)!==-1?"dark":"light";if(!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)&&"IntersectionObserver" in window){r.dataset.motion="ready";window.setTimeout(function(){if(!r.dataset.motionHydrated)delete r.dataset.motion;},2500);}})();`;
 
@@ -55,6 +62,9 @@ export function renderDocumentHead(options: HeadOptions): string {
     : "";
   const articleTimeTag = options.publishedTime
     ? `<meta property="article:published_time" content="${escapeHtml(options.publishedTime)}" />`
+    : "";
+  const preloadImageTag = options.preloadImage
+    ? `<link rel="preload" as="image" href="${escapeHtml(options.preloadImage.href)}"${options.preloadImage.type ? ` type="${escapeHtml(options.preloadImage.type)}"` : ""} fetchpriority="high" />`
     : "";
 
   return [
@@ -85,10 +95,13 @@ export function renderDocumentHead(options: HeadOptions): string {
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(options.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(options.description)}" />`,
+    preloadImageTag,
     `<script>${ANTI_FOUC_SCRIPT}</script>`,
     `<link rel="preconnect" href="https://fonts.googleapis.com" />`,
     `<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />`,
-    `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />`,
+    `<link rel="preload" as="style" href="${GOOGLE_FONTS_URL}" />`,
+    `<link rel="stylesheet" href="${GOOGLE_FONTS_URL}" media="print" onload="this.media='all'" />`,
+    `<noscript><link rel="stylesheet" href="${GOOGLE_FONTS_URL}" /></noscript>`,
     `<link href="/src/style.css" rel="stylesheet" />`,
     `</head>`,
   ]
