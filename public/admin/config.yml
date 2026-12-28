@@ -32,7 +32,7 @@ auth:
 logo_url: https://decapbridge.com/decapcms-with-bridge.svg
 
 # Add site links in Decap CMS (optional)
-site_url: https://m1caell.github.io
+site_url: https://pablotrindade.dev
 
 media_folder: "public/uploads"
 public_folder: "/uploads"
