@@ -536,7 +536,6 @@ function buildBlogArticlePage(
     `<div class="flex items-center gap-4">`,
     `<button type="button" class="action-link" data-copy-link data-label-default="${escapeHtml(dict.article.copyLink)}" data-label-copied="${escapeHtml(dict.article.linkCopied)}">${escapeHtml(dict.article.copyLink)}</button>`,
     `<span class="sr-only" role="status" aria-live="polite" data-copy-status></span>`,
-    `<a class="action-link" href="${escapeHtml(site.social.linkedin)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>`,
     `</div>`,
     `</div>`,
     `<section aria-label="${escapeHtml(dict.article.aboutAuthor)}" class="relative mt-9 flex flex-col gap-2.5 overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-6 md:p-7" data-reveal="up" data-spotlight>`,

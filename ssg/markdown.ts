@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { load as parseYaml } from "js-yaml";
 import { Marked, type Tokens } from "marked";
 import type { TocHeading } from "./types.ts";
@@ -155,6 +157,27 @@ function parseCodeFenceMeta(langRaw: string | undefined): {
   return { lang: langKey, langLabel, filename };
 }
 
+function resolveLocalImageSources(href: string): {
+  readonly avif: string | null;
+  readonly webp: string | null;
+  readonly fallback: string;
+} {
+  if (!href.startsWith("/") || !/\.(jpe?g|png)$/i.test(href)) {
+    return { avif: null, webp: null, fallback: href };
+  }
+
+  const basePath = href.replace(/\.(jpe?g|png)$/i, "");
+  const publicDir = join(process.cwd(), "public");
+  const avifPath = `${basePath}.avif`;
+  const webpPath = `${basePath}.webp`;
+
+  return {
+    avif: existsSync(join(publicDir, avifPath.slice(1))) ? avifPath : null,
+    webp: existsSync(join(publicDir, webpPath.slice(1))) ? webpPath : null,
+    fallback: href,
+  };
+}
+
 export interface RenderedMarkdown {
   readonly html: string;
   readonly headings: readonly TocHeading[];
@@ -227,6 +250,40 @@ export function renderMarkdown(markdown: string): RenderedMarkdown {
 
       codespan({ text }: Tokens.Codespan): string {
         return `<code class="inline-code">${escapeHtml(text)}</code>`;
+      },
+
+      paragraph(this, { tokens }: Tokens.Paragraph): string {
+        if (tokens.length === 1 && tokens[0]?.type === "image") {
+          return this.parser.parseInline(tokens);
+        }
+        return `<p>${this.parser.parseInline(tokens)}</p>\n`;
+      },
+
+      image({ href, title, text }: Tokens.Image): string {
+        const sources = resolveLocalImageSources(href);
+        const imgTag = `<img src="${escapeHtml(sources.fallback)}" alt="${escapeHtml(text)}" loading="lazy" decoding="async" class="pt-figure-img" />`;
+        const media =
+          sources.avif || sources.webp
+            ? [
+                `<picture>`,
+                sources.avif
+                  ? `<source srcset="${escapeHtml(sources.avif)}" type="image/avif" />`
+                  : "",
+                sources.webp
+                  ? `<source srcset="${escapeHtml(sources.webp)}" type="image/webp" />`
+                  : "",
+                imgTag,
+                `</picture>`,
+              ]
+                .filter(Boolean)
+                .join("")
+            : imgTag;
+        const caption =
+          title && title.trim() !== ""
+            ? `<figcaption class="pt-figure-caption">${escapeHtml(title.trim())}</figcaption>`
+            : "";
+
+        return `<figure class="pt-figure"><div class="pt-figure-media">${media}</div>${caption}</figure>\n`;
       },
 
       link(this, { href, title, tokens }: Tokens.Link): string {

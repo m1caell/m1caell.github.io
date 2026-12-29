@@ -1919,6 +1919,35 @@ html:not([data-theme-mode="dark"]) .pt-theme-icon-dark {
     line-height: inherit;
   }
 
+  .prose figure.pt-figure {
+    margin: 32px 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .prose .pt-figure-media {
+    background: var(--color-surface-muted);
+    overflow: hidden;
+  }
+
+  .prose .pt-figure-img,
+  .prose img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .prose .pt-figure-caption {
+    padding: 12px 16px;
+    border-top: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+    color: var(--color-ink-muted);
+  }
+
   .toc-link {
     display: flex;
     align-items: center;
